@@ -1,0 +1,29 @@
+{
+	"manifest_version": 3,
+	"name": "LockIn",
+	"version": "1.0.0",
+	"description": "A focus-mode companion that blocks distracting sites and nags you back on task.",
+	"action": {
+		"default_title": "LockIn",
+		"default_popup": "src/popup/popup.html"
+	},
+	"background": {
+		"service_worker": "serviceWorker.js",
+		"type": "module"
+	},
+	"permissions": ["alarms", "notifications", "storage", "tabs"],
+	"host_permissions": ["<all_urls>", "http://localhost:5173/*"],
+	"content_scripts": [
+		{
+			"matches": ["<all_urls>"],
+			"js": ["contentScript.js"],
+			"run_at": "document_start"
+		}
+	],
+	"web_accessible_resources": [
+		{
+			"resources": ["src/blocked/nuhuh.html", "assets/*"],
+			"matches": ["<all_urls>"]
+		}
+	]
+}

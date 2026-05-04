@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>LockIn</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+
+  <body>
+    <main>
+      <p class="eyebrow">LockIn</p>
+      <h1>Companion</h1>
+
+      <p id="status">Loading...</p>
+
+      <button id="enable">Enable Focus</button>
+      <button id="disable" class="ghost">Disable Focus</button>
+      <button id="openApp" class="ghost">Open App</button>
+
+      <label>
+        <span>Strict Mode</span>
+        <input id="strictMode" type="checkbox" />
+      </label>
+
+      <label>
+        <span>Notifications</span>
+        <input id="notificationsOn" type="checkbox" />
+      </label>
+
+      <section>
+        <h2>Blocked Sites</h2>
+        <textarea id="blockedSites" rows="8"></textarea>
+        <button id="saveSites">Save Sites</button>
+      </section>
+    </main>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
